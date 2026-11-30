@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+import AppFrame from './AppFrame';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Inkpad',
+  title: 'SweetNotes',
   description: 'Handwriting and note-taking workspace',
-  appleWebApp: { capable: true, statusBarStyle: 'default', title: 'Inkpad' },
+  appleWebApp: { capable: true, statusBarStyle: 'default', title: 'SweetNotes' },
 };
 
 export const viewport: Viewport = {
@@ -14,5 +15,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><AppFrame>{children}</AppFrame></body></html>;
 }

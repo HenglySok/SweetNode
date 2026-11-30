@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Ma+Shan+Zheng&display=swap">
+    <link rel="stylesheet" href="/css/inkpad.css">
+    <title>SweetNotes</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <dialog id="dlg">
+      <form id="nf">
+        <h2 style="margin:0;font-size:18px">New notebook</h2>
+        <label for="nt">Title</label>
+        <input id="nt" maxlength="80" placeholder="Untitled notebook">
+
+        <label>Paper</label>
+        <div id="ntg" class="tpg"></div>
+        <select id="ntp" hidden></select>
+
+        <label>Paper color</label>
+        <div class="sw" id="npc"></div>
+
+        <label>Cover</label>
+        <div id="ncv" style="display:flex;gap:10px;align-items:center"></div>
+
+        <label for="nn">Pages</label>
+        <input id="nn" type="number" min="1" max="50" value="3">
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:20px">
+          <button type="button" id="ncancel">Cancel</button>
+          <button type="button" class="pri" id="ncreate">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/js/inkpad/core.js"></script>
+    <script src="/js/inkpad/canvas.js"></script>
+    <script src="/js/inkpad/library.js"></script>
+    <script src="/js/inkpad/pdf.js"></script>
+    <script src="/js/inkpad/audio.js"></script>
+    <script src="/js/inkpad/backup.js"></script>
+    <script src="/js/inkpad/recognition.js"></script>
+    <script src="/js/inkpad/geometry.js"></script>
+    <script src="/js/inkpad/ui.js"></script>
+    <script src="/js/inkpad/zoom.js"></script>
+    <script src="/js/inkpad/sync.js"></script>
+    <script src="/js/inkpad/editor-state.js"></script>
+    <script src="/js/inkpad/toolbar.js"></script>
+    <script src="/js/inkpad/pages.js"></script>
+    <script src="/js/inkpad/handwriting.js"></script>
+    <script src="/js/inkpad/stylus.js"></script>
+    <script src="/js/inkpad/autosave.js"></script>
+  </body>
+</html>

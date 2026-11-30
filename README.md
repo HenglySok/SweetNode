@@ -1,6 +1,6 @@
-# Inkpad — Next.js full-source compatibility build
+# SweetNotes — Next.js full-source compatibility build
 
-This package keeps the complete original Inkpad application available inside a Next.js 15 application. The original source is preserved as `public/inkpad.html` rather than replaced with a reduced demo.
+This package keeps the complete original SweetNotes application available inside a Next.js 15 application. The app is served from `public/index.html`, with its styles and browser-side code organized under `public/css/` and `public/js/inkpad/`. Next.js exposes separate `/library`, `/notebook/[id]`, and `/settings` routes while retaining the app in a persistent iframe.
 
 ## Run locally
 
@@ -21,9 +21,9 @@ Open http://localhost:3000.
 
 ## Important architecture note
 
-This is a **full-source compatibility migration**, not yet a full internal rewrite into React components and TypeScript modules. The Next.js route hosts the original app unchanged at `/inkpad.html`. This approach preserves the original UI and browser-side behavior as a safer first step, including its IndexedDB storage and pointer-event drawing engine. It does not, by itself, fix the drawing latency or convert the drawing engine to React/TypeScript.
+This is a **full-source compatibility migration**, not yet a full internal rewrite into React components and TypeScript modules. The `/library` and `/notebook/[id]` routes host the original app at `/index.html`; `/settings` provides a separate input settings page. The persistent iframe keeps the original DOM-driven UI and behavior, including IndexedDB storage and the pointer-event drawing engine, across library/editor route changes. Its browser-side code is split into sequential feature scripts. Active strokes reuse the rendered page between frames, and offscreen page canvases release their backing stores. These optimizations reduce redraw and memory costs but do not replace a full drawing-engine rewrite.
 
-## Original app features retained in `public/inkpad.html`
+## Original app features retained in `public/index.html`
 
 The source contains the original library/notebook UI, nested folders, page management, paper templates and colors, pen/pencil/highlighter/eraser/laser, shape tools and recognition, lasso selection and transforms, text objects, image/PDF-related handling, ruler/zoom window, stylus/touch input settings, handwriting recognition/beautification integrations, undo/redo, IndexedDB persistence, backup/restore, and cloud-sync UI/integration code.
 
