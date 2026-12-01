@@ -1,6 +1,7 @@
 "use strict";
 /* pages + thumbnails */
-function buildPages(){const dk=$("#desk");dk.innerHTML="";if(!manual)fit();if(IO)IO.disconnect();IO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{const cv=e.target,pg=cv._pg;if(!pg)return;pg._vis=e.isIntersecting;
+const dirtyThumbs=new Set();
+function buildPages(){clearTimeout(thT);dirtyThumbs.clear();const dk=$("#desk");dk.innerHTML="";if(!manual)fit();if(IO)IO.disconnect();IO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{const cv=e.target,pg=cv._pg;if(!pg)return;pg._vis=e.isIntersecting;
   if(e.isIntersecting&&!cv._inkpadRendered){sizeCv(cv,pg);renderPage(cv,doc,pg)}
   else if(!e.isIntersecting&&cv._inkpadRendered&&!cv._drawing){cv.width=1;cv.height=1;cv._inkpadRendered=false}
  }),{root:$("#desk"),rootMargin:"800px 0px"}):null;
@@ -14,7 +15,7 @@ function buildThumbs(){const ps=$("#ps");ps.innerHTML="";const ab=el(`<button st
   t.ondragstart=e=>{e.dataTransfer.setData("text/plain",i)};t.ondragover=e=>{e.preventDefault();t.classList.add("dr")};t.ondragleave=()=>t.classList.remove("dr");
   t.ondrop=e=>{e.preventDefault();const f=+e.dataTransfer.getData("text/plain");if(f===i)return;const [m]=doc.pages.splice(f,1);doc.pages.splice(i,0,m);curPage=i;undo=[];redo=[];buildPages();schedule()};ps.append(t)})}
 const markThumb=()=>$$(".th").forEach((t,i)=>t.classList.toggle("on",i===curPage));
-function thumbsSoon(){clearTimeout(thT);thT=setTimeout(()=>{if(!doc||!$("#ps"))return;$$(".th").forEach((t,i)=>{if(doc.pages[i])t.replaceChild(thumb(doc,doc.pages[i],96),$("canvas",t))})},300)}
+function thumbsSoon(pg){if(!doc)return;if(pg)dirtyThumbs.add(pg);else doc.pages.forEach(p=>dirtyThumbs.add(p));clearTimeout(thT);const owner=doc;thT=setTimeout(()=>{if(doc!==owner||!$("#ps")){dirtyThumbs.clear();return}const thumbs=$$(".th");dirtyThumbs.forEach(page=>{const i=doc.pages.indexOf(page),t=thumbs[i],old=t&&$("canvas",t);if(i>=0&&old)t.replaceChild(thumb(doc,page,96),old)});dirtyThumbs.clear()},300)}
 async function pageOp(a,i){const p=doc.pages;
  if(a==="add")p.splice(i+1,0,{id:uid(),strokes:[],...(p[i]&&p[i].bg?{h:p[i].h}:{})});if(a==="dup")p.splice(i+1,0,JSON.parse(JSON.stringify({...p[i],id:uid()})));
  if(a==="up"&&i>0)[p[i-1],p[i]]=[p[i],p[i-1]];

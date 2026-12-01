@@ -16,7 +16,7 @@ const setZoom=z=>{manual=true;zoom=Math.max(.4,Math.min(3,z));applyZoom()};
 function styleCv(cv,pg){const H=pg?pgH(pg):PH;cv.style.width=PW*zoom+"px";cv.style.height=H*zoom+"px"}
 function sizeCv(cv,pg){const H=pg?pgH(pg):PH;cv.width=Math.round(PW*zoom*dpr());cv.height=Math.round(H*zoom*dpr());styleCv(cv,pg)}
 function applyZoom(){$$("#desk canvas").forEach((cv,i)=>{const pg=doc.pages[i];styleCv(cv,pg);if(cv._inkpadRendered===false)return;sizeCv(cv,pg);renderPage(cv,doc,pg)})}
-function redrawAll(){$$("#desk canvas").forEach((cv,i)=>{if(cv._inkpadRendered!==false)renderPage(cv,doc,doc.pages[i])});thumbsSoon();if(ZW.on)zwDraw()}
+function redrawAll(){$$("#desk canvas").forEach((cv,i)=>{if(cv._inkpadRendered!==false)renderPage(cv,doc,doc.pages[i])});if(ZW.on)zwDraw()}
 function applyStoredInputSettings(){try{const value=JSON.parse(localStorage.getItem("inkpad-inp")||"{}");if(value&&typeof value==="object"&&!Array.isArray(value))Object.assign(S.inp,value)}catch(e){console.error("Could not reload input settings.",e)}if(doc){liveCancel();if(S.inp.live)setTool("pen");buildTools()}}
 window.addEventListener("message",async e=>{if(e.source!==window.parent||e.origin!==location.origin)return;
  if(e.data?.type==="inkpad:test-fast"){testFast();return}

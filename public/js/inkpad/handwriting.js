@@ -68,5 +68,5 @@ async function beautifyInk(ss,pg,auto,font){ss=ss.filter(s=>s.tool!=="text"&&s.t
 const AB={q:[],t:0,pg:null,warned:false};
 function autoBeautyAdd(pg,s){if(S.inp.live||(!S.inp.autoBeautify&&!S.inp.autoText))return;if(AB.pg!==pg)AB.q=[];AB.pg=pg;AB.q.push(s);clearTimeout(AB.t);
  const run=()=>{const ss=AB.q.filter(x=>pg.strokes.includes(x));if(BZ){AB.q=ss;AB.t=setTimeout(run,800);return}AB.q=[];if(ss.length>=2)beautifyInk(ss,pg,true,S.inp.autoText?"sans":"hand")};AB.t=setTimeout(run,1600)}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof doc!=="undefined"&&doc)redrawAll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof doc!=="undefined"&&doc){redrawAll();thumbsSoon()}});
 const touches=new Map();let penDown=false,penUp=0,pinch=null,penSeen=false;

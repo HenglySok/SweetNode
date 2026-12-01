@@ -15,7 +15,7 @@ function pdfBitmap(pg,cv){const b=pg.bg,key=b.bid+":"+b.i,e=PDFC.get(key),want=M
  return e?e.cv:null}
 function pumpPdf(){while(pdfBusy<2&&PDFQ.length){PDFQ.sort((a,b)=>b.ed-a.ed);const j=PDFQ.shift();pdfBusy++;(async()=>{try{const d=await getPdf(j.bid),p=await d.getPage(j.i+1),v0=p.getViewport({scale:1}),vp=p.getViewport({scale:j.w/v0.width}),c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);
   await p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;PDFC.set(j.key,{cv:c,w:c.width,t:Date.now()});PDFERR="";if(PDFC.size>14){const old=[...PDFC.entries()].sort((a,b)=>a[1].t-b[1].t)[0][0];PDFC.delete(old)}
-  clearTimeout(PT);PT=setTimeout(()=>doc?redrawAll():showLibrary(),60)}catch(e){PDFERR=String(e&&e.message||e)}finally{pdfBusy--;pumpPdf()}})()}}
+  clearTimeout(PT);PT=setTimeout(()=>{if(doc){redrawAll();thumbsSoon()}else showLibrary()},60)}catch(e){PDFERR=String(e&&e.message||e)}finally{pdfBusy--;pumpPdf()}})()}}
 function pdfBackdrop(c,pg,cv){const H=pgH(pg),bm=pdfBitmap(pg,cv);c.fillStyle="#fff";c.fillRect(0,0,PW,H);if(bm)c.drawImage(bm,0,0,PW,H);else if(PDFERR){c.fillStyle="#888";c.font="20px sans-serif";c.fillText("Couldn\u2019t render this PDF page",40,60)}}
 function pickPdf(){const f=el(`<input type="file" accept=".pdf,application/pdf" hidden>`);document.body.append(f);f.onchange=()=>{importPdf(f.files[0]);f.remove()};f.click()}
 async function importPdf(file){if(!file)return;if(file.size>80e6){alert("PDFs over 80 MB aren\u2019t supported.");return}const busy=toast("Importing PDF\u2026");
